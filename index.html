@@ -470,6 +470,45 @@ p{text-wrap:pretty}
 .first-year-total dt{font-size:14px;font-weight:700}
 .first-year-total dd{font-size:22px;font-weight:900;white-space:nowrap}
 .price-notes{display:grid;gap:4px;margin-top:30px}
+.compare{margin-top:10px}
+.compare-lead{margin-top:10px;color:var(--color-ink-soft)}
+.compare-bars{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.compare-bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 8em;align-items:center;gap:6px 18px}
+.compare-name{font-weight:700;font-size:15px}
+.compare-track{height:22px;border-radius:999px;background:#e3e9f2;overflow:hidden}
+.compare-fill{display:block;width:var(--w);height:100%;border-radius:999px;background:#8fa3bf;transform-origin:left;animation:compare-grow 1s var(--ease-out) both}
+.compare-value{font-weight:900;font-size:18px;text-align:right;white-space:nowrap}
+.compare-sub{grid-column:2/-1;margin-top:-4px;font-size:13px;color:var(--color-ink-soft)}
+.compare-bar.is-us .compare-name,.compare-bar.is-us .compare-value{color:var(--color-green)}
+.compare-bar.is-us .compare-value{font-size:24px}
+.compare-bar.is-us .compare-fill{background:var(--color-yellow);box-shadow:inset 0 0 0 2px var(--color-yellow-edge)}
+@keyframes compare-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.compare-table-wrap{margin-top:34px;overflow-x:auto;border:var(--outline);border-radius:var(--radius-card);background:#fff}
+.compare-table-wrap:focus-visible{outline:3px solid var(--color-yellow);outline-offset:3px}
+.compare-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
+.compare-table th,.compare-table td{padding:14px 12px;border-bottom:1px solid var(--color-line);text-align:center;vertical-align:middle}
+.compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
+.compare-table thead th{font-size:14px;font-weight:900}
+.compare-table thead small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--color-ink-soft)}
+.compare-table tbody th{text-align:left;font-weight:700;width:11em}
+.compare-table .is-us{background:#fff7d6;color:var(--color-green);font-weight:900}
+.compare-table thead .is-us{background:var(--color-yellow);color:var(--color-ink)}
+.compare-table .ok{font-size:22px;color:var(--color-green)}
+.compare-table .ng{color:#9fa6b3}
+.compare-table th:first-child{position:sticky;left:0;z-index:1;background:#fff}
+.compare-note{margin-top:14px}
+.compare-hint{display:none;margin-top:30px;font-size:13px;color:var(--color-ink-soft);text-align:right}
+@media(max-width:700px){
+  .compare-bar{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+  .compare-name{grid-column:1}.compare-value{grid-column:2;grid-row:1}
+  .compare-track{grid-column:1/-1;height:18px}
+  .compare-sub{grid-column:1/-1;margin-top:-2px}
+  .compare-table{font-size:14px}
+  .compare-hint{display:block}.compare-hint+.compare-table-wrap{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.compare-fill{animation:none}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 @media(max-width:900px){
   .plan-list,.initial-price{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
   .plan-list{gap:20px}
@@ -688,6 +727,22 @@ p{text-wrap:pretty}
     <div class="price-notes note">
       <p>「1年目の合計」は、納品・公開の29,800円と管理費12か月分を足した金額です。</p>
       <p>ページの追加・大幅な変更・特殊な機能は、別途お見積もりします。</p>
+    </div>
+    <div class="compare">
+      <h3 class="plan-heading">ほかの頼み方と比べると</h3>
+      <p class="compare-lead">1年目にかかる費用の目安です（初期費用＋1年分の管理費）。</p>
+      <ol class="compare-bars">
+        <li class="compare-bar is-us"><span class="compare-name">NIIMI WEB</span><span class="compare-track"><span class="compare-fill" style="--w:6.9%"></span></span><span class="compare-value">59,600円</span><span class="compare-sub">年間管理の場合</span></li>
+        <li class="compare-bar"><span class="compare-name">A社（自分で作るツール）</span><span class="compare-track"><span class="compare-fill" style="--w:4.6%"></span></span><span class="compare-value">約3.9万円</span><span class="compare-sub">作るのも直すのも自分</span></li>
+        <li class="compare-bar"><span class="compare-name">B社（初期費用0円のサブスク型）</span><span class="compare-track"><span class="compare-fill" style="--w:12.0%"></span></span><span class="compare-value">約10.3万円</span><span class="compare-sub">解約するとサイトが消えることが多い</span></li>
+        <li class="compare-bar"><span class="compare-name">Cさん（フリーランス）</span><span class="compare-track"><span class="compare-fill" style="--w:31.4%"></span></span><span class="compare-value">約27万円〜</span></li>
+        <li class="compare-bar"><span class="compare-name">D社（制作会社）</span><span class="compare-track"><span class="compare-fill" style="--w:100.0%"></span></span><span class="compare-value">約86万円〜</span></li>
+      </ol>
+      <p class="compare-hint" aria-hidden="true">表は横にスクロールできます →</p>
+      <div class="compare-table-wrap" tabindex="0" role="region" aria-label="ほかの頼み方との比較表">
+        <table class="compare-table"><thead><tr><th scope="col"><span class="visually-hidden">項目</span></th><th scope="col" class="is-us">NIIMI WEB</th><th scope="col">A社<small>作成ツール</small></th><th scope="col">B社<small>サブスク型</small></th><th scope="col">Cさん<small>フリーランス</small></th><th scope="col">D社<small>制作会社</small></th></tr></thead><tbody><tr><th scope="row">初期費用</th><td class="is-us">29,800円</td><td>0円</td><td>0円</td><td>15万円〜</td><td>50万円〜</td></tr><tr><th scope="row">毎月の費用</th><td class="is-us">0〜2,980円</td><td>3,278円</td><td>8,580円</td><td>1万円〜</td><td>3万円〜</td></tr><tr><th scope="row">つくる人</th><td class="is-us">プロ</td><td>自分</td><td>プロ</td><td>プロ</td><td>プロ</td></tr><tr><th scope="row">完成した見本を見てから決められる</th><td class="is-us"><b class="ok">◯</b></td><td><span class="ng">—</span></td><td><span class="ng">×</span></td><td><span class="ng">×</span></td><td><span class="ng">×</span></td></tr></tbody></table>
+      </div>
+      <div class="note compare-note"><p>A社・B社は実在するサービスの公開料金（税込・2026年12月時点、5ページ前後のプラン）、Cさん・D社は公開されている相場記事をもとにした一般的な目安です。サイトの大きさや内容によって変わります。</p></div>
     </div>
   </div>
 </section>
